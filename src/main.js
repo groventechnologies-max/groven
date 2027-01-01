@@ -42,8 +42,8 @@ window.scrollTo(0, 0);
 
 function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }
 
-// ── Contact form (abre o WhatsApp com a mensagem pronta) ──────────────────
-const WHATSAPP_URL = 'https://wa.me/5511941441309';
+// ── Contact form (abre o e-mail com a mensagem pronta) ────────────────────
+const CONTACT_EMAIL = 'groventechnologies@gmail.com';
 
 function sendContactForm() {
   const name = document.getElementById('cf-name').value.trim();
@@ -58,9 +58,11 @@ function sendContactForm() {
   };
   if (!name || !email || !subject || !message) return showStatus('⚠ Preencha todos os campos.', 'var(--yellow)');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showStatus('⚠ Digite um e-mail válido.', 'var(--yellow)');
-  const text = `Olá! Meu nome é ${name}.\n\nAssunto: ${subject}\n\n${message}\n\nE-mail: ${email}`;
-  window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-  showStatus('Conclua o envio na janela do WhatsApp.', 'var(--green)');
+  const body = `Olá! Meu nome é ${name}.\n\n${message}\n\nE-mail para resposta: ${email}`.replace(/\r?\n/g, '\r\n');
+  const link = document.createElement('a');
+  link.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  link.click();
+  showStatus(`Conclua o envio no seu aplicativo de e-mail. Se ele não abrir, escreva para ${CONTACT_EMAIL}.`, 'var(--green)');
 }
 
 // ── Legal modals ──────────────────────────────────────────────────────────
@@ -69,14 +71,14 @@ function closeLegalModal(id) { const el = document.getElementById(id); if (el) {
 
 // ── Chatbot ───────────────────────────────────────────────────────────────
 const CB_FAQ = [
-  { q: ['orçamento','orcamento','quanto custa','preço','preco','valor','custo'], a: 'O orçamento é baseado na complexidade do projeto e na infraestrutura da sua empresa. Cada proposta é personalizada — entre em contato e montamos um orçamento negociável para você.' },
+  { q: ['orçamento','orcamento','quanto custa','preço','preco','valor','custo'], a: 'O orçamento é baseado na complexidade do projeto e na infraestrutura da sua empresa. Cada proposta é personalizada, entre em contato e montamos um orçamento negociável para você.' },
   { q: ['prazo','entrega','demora','tempo','quando fica pronto'], a: 'O prazo de entrega é de 3 a 6 meses, dependendo da complexidade do projeto. E garantimos retorno em até 24h após o primeiro contato para já começarmos a conversa.' },
-  { q: ['serviços','servicos','oferece','faz','produto','erp','crm','site','automação','automacao','pdv','ponto de venda'], a: 'A Groven oferece: ERP para microempresas, CRM automatizado, criação de sites e sistemas PDV pré-definidos. Tudo depende do seu pedido — trabalhamos de forma personalizada.' },
-  { q: ['contratar','como começo','começo','inicio','começar'], a: 'Simples: entre em contato via e-mail ou WhatsApp com o seu pedido. Trazemos um prazo estimado e um orçamento negociável para você.' },
+  { q: ['serviços','servicos','oferece','faz','produto','erp','crm','site','automação','automacao','pdv','ponto de venda'], a: 'A Groven oferece: ERP para microempresas, CRM automatizado, criação de sites e sistemas PDV pré-definidos. Tudo depende do seu pedido, trabalhamos de forma personalizada.' },
+  { q: ['contratar','como começo','começo','inicio','começar'], a: 'Simples: entre em contato por e-mail com o seu pedido. Trazemos um prazo estimado e um orçamento negociável para você.' },
   { q: ['porte','tamanho','empresa','microempresa','pequena','autonomo','autônomo'], a: 'Estamos começando com foco em microempresas e pequenos servidores autônomos. Se você está começando ou quer crescer, a Groven é para você.' },
   { q: ['manutenção','manutencao','atualização','atualizacao','suporte','depois'], a: 'Sim, fazemos manutenção e atualizações após a entrega. É só manter o contato com a gente.' },
   { q: ['pagamento','pagar','pix','cartão','cartao','boleto'], a: 'Aceitamos Pix e cartões. Os detalhes são combinados no momento do fechamento do contrato.' },
-  { q: ['técnico','tecnico','conhecimento','programar','saber','difícil'], a: 'Nenhum conhecimento técnico é necessário. A única coisa que você precisa ter é vontade de crescer — o resto é com a gente.' },
+  { q: ['técnico','tecnico','conhecimento','programar','saber','difícil'], a: 'Nenhum conhecimento técnico é necessário. A única coisa que você precisa ter é vontade de crescer, o resto é com a gente.' },
   { q: ['site','criar site','como funciona site','desenvolvimento'], a: 'Os sites são desenvolvidos com base em raciocínio lógico humano e refinados com auxílio de IA. O resultado é um site profissional, personalizado e pronto para converter.' },
   { q: ['olá','ola','oi','bom dia','boa tarde','boa noite'], a: 'Olá! Sou o assistente da Groven. Posso responder dúvidas sobre nossos serviços, prazos, orçamentos e muito mais. Como posso ajudar?' }
 ];
