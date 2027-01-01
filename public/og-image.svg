@@ -62,6 +62,6 @@
 
     <rect x="0" y="212" width="360" height="90" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
     <text x="28" y="250" font-family="'Georgia', serif" font-size="32" font-weight="700" fill="#ffffff">Zero</text>
-    <text x="28" y="274" font-family="'Arial', sans-serif" font-size="14" fill="rgba(255,255,255,0.4)">complexidade</text>
+    <text x="28" y="274" font-family="'Arial', sans-serif" font-size="14" fill="rgba(255,255,255,0.4)">burocracia</text>
   </g>
 </svg>
