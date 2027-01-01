@@ -70,7 +70,7 @@ function closeLegalModal(id) { const el = document.getElementById(id); if (el) {
 // ── Chatbot ───────────────────────────────────────────────────────────────
 const CB_FAQ = [
   { q: ['orçamento','orcamento','quanto custa','preço','preco','valor','custo'], a: 'O orçamento é baseado na complexidade do projeto e na infraestrutura da sua empresa. Cada proposta é personalizada — entre em contato e montamos um orçamento negociável para você.' },
-  { q: ['prazo','entrega','demora','tempo','quando fica pronto'], a: 'O prazo varia conforme a complexidade do projeto. Mas garantimos retorno em até 24h após o primeiro contato para já começarmos a conversa.' },
+  { q: ['prazo','entrega','demora','tempo','quando fica pronto'], a: 'O prazo de entrega é de 3 a 6 meses, dependendo da complexidade do projeto. E garantimos retorno em até 24h após o primeiro contato para já começarmos a conversa.' },
   { q: ['serviços','servicos','oferece','faz','produto','erp','crm','site','automação','automacao'], a: 'A Groven oferece: ERP para microempresas, CRM automatizado, criação de sites e automações em geral. Tudo depende do seu pedido — trabalhamos de forma personalizada.' },
   { q: ['contratar','como começo','começo','inicio','começar'], a: 'Simples: entre em contato via e-mail ou WhatsApp com o seu pedido. Trazemos um prazo estimado e um orçamento negociável para você.' },
   { q: ['porte','tamanho','empresa','microempresa','pequena','autonomo','autônomo'], a: 'Estamos começando com foco em microempresas e pequenos servidores autônomos. Se você está começando ou quer crescer, a Groven é para você.' },
@@ -155,53 +155,6 @@ async function sendChatbotMsg() {
 
 function escalatePrompt() { if (!cbEscalated) { cbEscalated = true; document.getElementById('cbEscalate').style.display = 'block'; } }
 
-// ── Portfolio carousel ────────────────────────────────────────────────────
-let pfIdx = 0;
-function pfGo(idx) {
-  const cards = document.querySelectorAll('.pf-track .pf-card');
-  pfIdx = Math.max(0, Math.min(cards.length - 1, idx));
-  const track = document.getElementById('pfTrack');
-  const carousel = document.querySelector('.pf-carousel');
-  if (track && carousel) track.style.transform = `translateX(-${pfIdx * carousel.offsetWidth}px)`;
-  document.querySelectorAll('.pf-dot').forEach((d, i) => d.classList.toggle('active', i === pfIdx));
-}
-function pfNav(dir) {
-  const count = document.querySelectorAll('.pf-track .pf-card').length;
-  pfGo((pfIdx + dir + count) % count);
-}
-(function() {
-  const carousel = document.querySelector('.pf-carousel');
-  if (!carousel) return;
-  let sx = 0;
-  carousel.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-  carousel.addEventListener('touchend', e => {
-    const dx = sx - e.changedTouches[0].clientX;
-    if (Math.abs(dx) > 48) pfNav(dx > 0 ? 1 : -1);
-  }, { passive: true });
-})();
-
-// ── Portfolio iframe scale (static preview only) ──────────────────────────
-function updatePfScale() {
-  const isMobile = window.innerWidth <= 768;
-  const iframeW = isMobile ? 768 : 1440;
-  const iframeH = isMobile ? 1100 : 900;
-  document.querySelectorAll('.pf-frame-wrap').forEach(wrap => {
-    const iframe = wrap.querySelector('.pf-iframe');
-    if (!iframe) return;
-    iframe.style.width = iframeW + 'px';
-    iframe.style.height = iframeH + 'px';
-    const scale = wrap.offsetWidth / iframeW;
-    iframe.style.transformOrigin = 'top left';
-    iframe.style.transform = `scale(${scale})`;
-    wrap.style.height = (iframeH * scale) + 'px';
-  });
-  const track = document.getElementById('pfTrack');
-  const carousel = document.querySelector('.pf-carousel');
-  if (track && carousel) track.style.transform = `translateX(-${pfIdx * carousel.offsetWidth}px)`;
-}
-window.addEventListener('load', updatePfScale);
-window.addEventListener('resize', updatePfScale);
-
 // ── DOM event listeners ───────────────────────────────────────────────────
 const hamburger = document.getElementById('hamburger'), mobileMenu = document.getElementById('mobileMenu');
 hamburger.addEventListener('click', () => {
@@ -234,5 +187,4 @@ Object.assign(window, {
   scrollToSection, sendContactForm,
   openLegalModal, closeLegalModal,
   toggleChat, askSuggestion, sendChatbotMsg,
-  pfGo, pfNav,
 });

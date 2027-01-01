@@ -84,7 +84,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 
 /* ── Stats ── */
 .stats{padding:60px;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.06)}
-.stat-item{background:var(--black);padding:50px 60px;text-align:center}
+.stat-item{background:var(--black);padding:50px 24px;text-align:center}
 .stat-num{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,4vw,3.5rem);font-weight:700;background:linear-gradient(135deg,#fff 0%,#888 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
 .stat-label{font-size:0.8rem;color:var(--gray);letter-spacing:1px;text-transform:uppercase}
 
@@ -113,17 +113,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 /* ── Portfolio ── */
 .portfolio-section{padding:140px 60px;border-top:1px solid rgba(255,255,255,0.06)}
 .portfolio-inner{max-width:1200px;margin:0 auto}
-.pf-carousel-wrap{position:relative;margin-top:64px;padding:0 48px}
-.pf-carousel{overflow:hidden;border-radius:4px}
-.pf-track{display:flex;transition:transform 0.5s cubic-bezier(0.4,0,0.2,1)}
-.pf-card{min-width:100%;width:100%;display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:start;box-sizing:border-box}
-.pf-nav-btn{position:absolute;top:240px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s,border-color 0.2s;z-index:10;padding:0}
-.pf-nav-btn:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.25)}
-.pf-prev{left:0}
-.pf-next{right:0}
-.pf-indicators{display:flex;justify-content:center;gap:8px;margin-top:28px}
-.pf-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.2);border:none;cursor:pointer;padding:0;transition:background 0.25s,width 0.25s,border-radius 0.25s}
-.pf-dot.active{background:var(--white);width:24px;border-radius:4px}
+.pf-card{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start;margin-top:64px}
 .pf-browser{background:#111;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.5)}
 .pf-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#1a1a1a;border-bottom:1px solid rgba(255,255,255,0.06)}
 .pf-dots{display:flex;gap:6px}
@@ -132,12 +122,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .pf-url{flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.07);border-radius:6px;padding:5px 12px;font-size:0.72rem;color:rgba(255,255,255,0.3);font-family:'DM Sans',sans-serif;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pf-open{color:rgba(255,255,255,0.25);font-size:0.9rem;text-decoration:none;transition:color 0.2s;line-height:1}
 .pf-open:hover{color:var(--white)}
-.pf-frame-wrap{position:relative;width:100%;height:460px;overflow:hidden}
-.pf-skeleton{position:absolute;inset:0;background:linear-gradient(90deg,#141414 25%,#1e1e1e 50%,#141414 75%);background-size:200% 100%;animation:pf-shimmer 1.6s infinite;z-index:0}
-@keyframes pf-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.pf-iframe{width:1440px;height:900px;border:none;transform-origin:top left;pointer-events:none;opacity:0;transition:opacity 0.5s}
-.pf-iframe.loaded{opacity:1}
-.pf-overlay{position:absolute;inset:0;z-index:1;cursor:default}
+.pf-shot{display:block;width:100%;height:auto;aspect-ratio:1440/885;object-fit:cover;object-position:top}
 .pf-info{padding-top:12px}
 .pf-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .pf-tag{font-size:0.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:5px 14px}
@@ -228,9 +213,7 @@ footer>.footer-links{justify-self:end}
   .feature-title{font-size:1.25rem}
   .section-title{margin-bottom:56px}
   .portfolio-section{padding:80px 32px}
-  .pf-carousel-wrap{padding:0 40px;margin-top:40px}
-  .pf-card{grid-template-columns:1fr;gap:24px}
-  .pf-nav-btn{top:180px}
+  .pf-card{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:40px}
   .pf-url{display:none}
   .pf-info{padding-top:0}
   .pf-name{font-size:1.7rem}
@@ -333,10 +316,7 @@ footer>.footer-links{justify-self:end}
   .cb-messages{max-height:260px}
   footer{padding:40px 20px}
   .portfolio-section{padding:64px 20px}
-  .pf-carousel-wrap{padding:0 36px;margin-top:32px}
-  .pf-card{gap:20px}
-  .pf-frame-wrap{height:240px}
-  .pf-nav-btn{top:120px;width:36px;height:36px}
+  .pf-card{gap:20px;margin-top:32px}
   .pf-url{display:none}
   .pf-name{font-size:1.5rem}
   .pf-desc{font-size:0.85rem}
